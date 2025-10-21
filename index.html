@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bright Minds — Showcase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --gradient: linear-gradient(135deg, #874FFF, #0ACF83, #FCC39E, #FCAEFE);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--gradient);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ====== NAVBAR ====== */
+  header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  nav {
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    transition: 0.3s;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background: #fff;
+    transition: 0.3s;
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  .register {
+    padding: 0.6rem 1.2rem;
+    background: linear-gradient(90deg, #ff8a00, #e52e71);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  /* ====== HAMBURGER MENU ====== */
+  .menu-icon {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .menu-icon div {
+    height: 3px;
+    width: 100%;
+    background: #fff;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+
+  /* ====== HERO SECTION ====== */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 120px;
+    text-align: center;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    color: #fff;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  p {
+    color: rgba(255,255,255,0.9);
+    max-width: 700px;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+  }
+
+  /* ====== CARD STACK ====== */
+  .card-stack {
+    position: relative;
+    width: min(800px, 90vw);
+    height: 500px;
+    perspective: 1000px;
+  }
+
+  .card {
+    position: absolute;
+    width: 70%;
+    height: 65%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.6s ease, box-shadow 0.4s;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card:nth-child(1) {
+    transform: translate(-70%, -60%) rotate(-10deg);
+    z-index: 1;
+  }
+
+  .card:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(0deg);
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .card:nth-child(3) {
+    transform: translate(-30%, -40%) rotate(10deg);
+    z-index: 3;
+  }
+
+  .card:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    z-index: 4;
+  }
+
+  @keyframes float {
+    0% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-10px); }
+    100% { transform: translate(-50%, -50%) translateY(0); }
+  }
+
+  /* ====== MOBILE MENU ====== */
+  @media (max-width: 850px) {
+    .menu-icon {
+      display: flex;
+    }
+
+    nav {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: absolute;
+      top: 80px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      animation: dropdown 0.3s ease;
+    }
+
+    @keyframes dropdown {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    nav.active {
+      display: flex;
+    }
+
+    .card-stack {
+      height: 400px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    header {
+      padding: 1rem 1.5rem;
+    }
+  }
+
+  /* ====== MENU ICON ANIMATION ====== */
+  .menu-icon.open div:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+
+  .menu-icon.open div:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-icon.open div:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+  
+.about {
+  width: 100%;
+  padding: 8rem 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:#ffff;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  position: relative;
+  
+  
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 1200px;
+  animation: fadeInUp 1.2s ease both;
+}
+
+.about-image {
+  flex: 1 1 45%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 125px;
+  animation: slideInLeft 1s ease both;
+  
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 25px;
+  
+  transition: transform 0.6s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+.about-content {
+  flex: 1 1 45%;
+  color: #0000;
+  animation: slideInRight 1s ease both;
+}
+
+.about-content h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(90deg, #6ee7b7, #3b82f6, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(9, 9, 9, 0.804);
+  margin-bottom: 2rem;
+}
+
+.learn-more {
+  padding: 0.8rem 1.8rem;
+  border: none;
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.learn-more:hover {
+  transform: translateY(-4px);
+  
+}
+
+/* Floating gradient shapes */
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+  filter: blur(40px);
+  animation: floaty 6s ease-in-out infinite;
+}
+
+
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideInLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-content {
+    order: 2;
+  }
+
+  .about-image {
+    order: 1;
+  }
+
+  .about-content h2 {
+    font-size: 2.2rem;
+  }
+}
+/* ===== PROJECTS SECTION ===== */
+
+  .projects {
+  width: 100%;
+  padding: 8rem 5%;
+  background:#ffff;
+  backdrop-filter: blur(100px);
+  color: #302F2D;
+  position: relative;
+  overflow: hidden;
+  margin-top: -10px;
+
+  /* FIX — remove parallax effect */
+  background-attachment: scroll !important;
+  background-position: center;
+  background-size: cover;
+}
+
+.projects::before {
+  content: "";
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: #ffff;
+  top: -200px;
+  left: -200px;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+.projects-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.projects-header h2 {
+  font-size: 3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  background: linear-gradient(90deg, #06b6d4, #3b82f6, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 1.2s ease both;
+}
+
+.projects-header p {
+  color: #302F2D;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  animation: fadeInUp 1.4s ease both;
+  align-items: center;
+}
+
+/* ===== PROJECT GRID ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.project-card {
+  position: relative;
+  background: #fff5f5;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.project-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+
+.project-content {
+  padding: 1.5rem;
+}
+
+.project-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #302F2D;
+  margin-bottom: 0.8rem;
+}
+
+.project-content p {
+  color: #373736;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Hover & 3D */
+.project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Floating Animation */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .projects-header h2 {
+    font-size: 2.3rem;
+  }
+
+  .project-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .project-content p {
+    font-size: 0.9rem;
+  }
+}
+.orbitss {
+  width: 100%;
+  background-color: #ffff;
+  padding: 6rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orbit-container {
+  position: relative;
+  width: 80vmin;
+  height: 80vmin;
+  min-width: 300px;
+  min-height: 300px;
+  background: #ffff;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1.5px solid rgba(219, 70, 37, 0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit1 { width: 40%; height: 40%; }
+.orbit2 { width: 60%; height: 60%; }
+.orbit3 { width: 75%; height: 75%; }
+.orbit4 { width: 90%; height: 90%; }
+
+.orbit-item {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-radius: 50px;
+  padding: 10px 18px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.orbit-item:hover {
+  transform: scale(1.1) translate(-50%, -50%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .orbit-container {
+    width: 70vmin;
+    height: 70vmin;
+  }
+  .orbit-item {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .orbit-container {
+    width: 60vmin;
+    height: 60vmin;
+  }
+  .orbit-item {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <div class="logo">UXframelab</div>
+
+    <nav id="nav">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">MyProjects</a>
+      <a href="#">Services</a>
+      <a href="#">ContactUs</a>
+    </nav>
+
+   
+
+    <!-- Hamburger Icon -->
+    <div class="menu-icon" id="menu-icon">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <main>
+    <h1>Smart Designs for a Smarter Tomorrow.</h1>
+    <p>Where innovation meets design to redefine user experience.</p>
+
+    <div class="card-stack">
+      <div class="card"><img src="https://i.pinimg.com/736x/9f/4c/25/9f4c2598ee3f12d78d35065639f8e243.jpg" alt="Creative kid"></div>
+      <div class="card"><img src="images/photo2.jpg" alt="Colorful art kid"></div>
+      <div class="card"><img src="images/photo3.jpg" alt="Playful child"></div>
+      
+    </div>
+  </main>
+  <!-- ===== ABOUT US SECTION ===== -->
+<section class="about" id="about">
+  <div class="about-container">
+    <div class="about-image">
+      <img src="about.png" alt="Kids Learning Together">
+      <div class="floating-shape shape1"></div>
+      <div class="floating-shape shape2"></div>
+    </div>
+
+    <div class="about-content">
+      <h2>About Us</h2>
+      <p id="about-text">
+        Welcome to <strong>UXframelab</strong> — a creative space where design meets purpose.
+        I’m passionate about crafting intuitive, visually engaging, and user-centered digital experiences 
+        through UI/UX design, graphic design, and interactive prototypes.
+        <span id="more-text" style="display: none;">
+          From concept to pixel-perfect execution, every design I create tells a story — one that blends creativity,
+          usability, and strategy. Using tools like Figma and other modern design systems, I bring ideas to life that
+          not only look great but also work beautifully.
+          This platform showcases my selected works — from prototypes and interfaces to complete design systems —
+          reflecting my growth as a designer and my dedication to creating meaningful digital experiences.
+          Whether you’re a brand, startup, or individual looking to elevate your digital presence,
+          I’d love to collaborate and turn your vision into reality.
+          Let’s design something impactful together!
+        </span>
+      </p>
+      <button class="learn-more" id="learn-more-btn">Learn More</button>
+    </div>
+  </div>
+</section>
+<!-- ===== PROJECTS SECTION ===== -->
+<section class="projects" id="projects">
+  <div class="projects-header">
+    <h2>My Creative Projects</h2>
+    
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card" data-tilt>
+      <div class="project-img">
+        <img src="images/project1.jpg" alt="Project 1">
+      </div>
+      <div class="project-content">
+        <h3>Spotify Clone</h3>
+        <p>A clean, minimal, and interactive music player UI made with modern aesthetics and smooth animations.</p>
+      </div>
+    </div>
+
+    <div class="project-card" data-tilt>
+      <div class="project-img">
+        <img src="images/project2.jpg" alt="Project 2">
+      </div>
+      <div class="project-content">
+        <h3>Food Ordering Website</h3>
+        <p>Vibrant UI for quick food delivery, designed with micro-interactions and a user-first approach.</p>
+      </div>
+    </div>
+
+    <div class="project-card" data-tilt>
+      <div class="project-img">
+        <img src="images/project3.jpg" alt="Project 3">
+      </div>
+      <div class="project-content">
+        <h3>Study Lighthouse</h3>
+        <p>An educational design concept that simplifies complex topics with visuals and interactivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ <section class="orbitss">
+  
+  
+  <div class="orbit-container" style="color: #ffff;">
+    <div class="orbit orbit1"></div>
+    <div class="orbit orbit2"></div>
+    <div class="orbit orbit3"></div>
+    <div class="orbit orbit4"></div>
+
+    <div class="orbit-item" data-radius="0.20" data-speed="0.8">⏳ Hourglass</div>
+    <div class="orbit-item" data-radius="0.30" data-speed="-0.5">💡 Luminous</div>
+    <div class="orbit-item" data-radius="0.40" data-speed="0.6">📦 Lightbox</div>
+    <div class="orbit-item" data-radius="0.45" data-speed="-0.4">⚙️ Spherule</div>
+    <div class="orbit-item" data-radius="0.50" data-speed="0.7">🔘 Capsule</div>
+  </div>
+ </section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+<script>
+
+   document.querySelectorAll('*[style*="background-attachment: fixed"]').forEach(el => {
+    el.style.backgroundAttachment = 'scroll';
+  });
+  // ===== Hamburger menu toggle =====
+  const menuIcon = document.getElementById('menu-icon');
+  const nav = document.getElementById('nav');
+
+  if (menuIcon && nav) {
+    menuIcon.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      menuIcon.classList.toggle('open');
+    });
+  }
+
+  // ===== Optional 3D tilt effect for hero card stack =====
+  const stack = document.querySelector('.card-stack');
+  if (stack) {
+    stack.addEventListener('mousemove', (e) => {
+      const rect = stack.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const rotateX = y / 25;
+      const rotateY = -x / 25;
+      stack.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    stack.addEventListener('mouseleave', () => {
+      stack.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  // ===== About section scroll reveal (observer A) =====
+  const aboutSection = document.querySelector('.about-container');
+  if (aboutSection) {
+    // start hidden (optional - ensure CSS doesn't conflict)
+    aboutSection.style.opacity = aboutSection.style.opacity || '0';
+    aboutSection.style.transform = aboutSection.style.transform || 'translateY(40px)';
+
+    const aboutObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.transition = 'opacity 700ms ease, transform 700ms ease';
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          obs.unobserve(entry.target); // animate once
+        }
+      });
+    }, { threshold: 0.25 });
+
+    aboutObserver.observe(aboutSection);
+  }
+
+  // ===== Projects: VanillaTilt init & reveal (observer B) =====
+  const projectCards = document.querySelectorAll('.project-card');
+  if (projectCards && projectCards.length) {
+    // initialize VanillaTilt if available
+    if (typeof VanillaTilt !== 'undefined' && VanillaTilt.init) {
+      VanillaTilt.init(projectCards, {
+        max: 20,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.4,
+        scale: 1.05,
+      });
+    } else {
+      // console.warn for debugging if library missing
+      console.warn('VanillaTilt not found. Include the library or remove VanillaTilt.init call.');
+    }
+
+    // reveal-on-scroll observer for each project card
+    const projectsObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.style.transition = 'opacity 600ms ease, transform 600ms ease';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+          obs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    projectCards.forEach(card => {
+      // initial hidden state (if not already set in CSS)
+      card.style.opacity = card.style.opacity || '0';
+      card.style.transform = card.style.transform || 'translateY(60px)';
+      projectsObserver.observe(card);
+    });
+  }
+
+  const learnMoreBtn = document.getElementById('learn-more-btn');
+  const moreText = document.getElementById('more-text');
+
+  learnMoreBtn.addEventListener('click', () => {
+    if (moreText.style.display === 'none') {
+      moreText.style.display = 'inline';
+      learnMoreBtn.textContent = 'Show Less';
+    } else {
+      moreText.style.display = 'none';
+      learnMoreBtn.textContent = 'Learn More';
+    }
+  });
+
+const container = document.querySelector('.orbit-container');
+const items = document.querySelectorAll('.orbit-item');
+
+// Initialize random starting angles
+const angles = Array.from({ length: items.length }, () => Math.random() * 360);
+
+function animate() {
+  const rect = container.getBoundingClientRect();
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+  const base = Math.min(centerX, centerY);
+
+  items.forEach((item, i) => {
+    const radius = base * parseFloat(item.dataset.radius);
+    const speed = parseFloat(item.dataset.speed);
+    angles[i] = (angles[i] + speed) % 360;
+
+    const rad = (angles[i] * Math.PI) / 180;
+    const x = centerX + radius * Math.cos(rad);
+    const y = centerY + radius * Math.sin(rad);
+
+    // Position + keep label upright
+    item.style.left = `${x}px`;
+    item.style.top = `${y}px`;
+    item.style.transform = `translate(-50%, -50%) rotate(${-angles[i]}deg)`;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+
+
+</script>
+
+
+</body>
+</html>
